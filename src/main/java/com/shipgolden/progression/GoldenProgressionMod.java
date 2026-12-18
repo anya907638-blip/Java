@@ -60,8 +60,7 @@ public final class GoldenProgressionMod implements ModInitializer {
             TierSpec spec = TIERS.get(next);
             ItemStack reward = spec.stack().copy();
             reward.setCount(1);
-
-            int slot = player.getInventory().selectedSlot;
+            int slot = player.getInventory().getSelectedSlot();
             player.getInventory().setStack(slot, reward);
             player.getInventory().markDirty();
 
