@@ -1,0 +1,12 @@
+golden-progression/
+├── .github/
+│   └── workflows/
+│       └── build.yml
+├── src/
+│   └── main/
+│       ├── java/com/shipgolden/progression/
+│       │   └── GoldenProgressionMod.java
+│       └── resources/
+│           └── fabric.mod.json
+├── build.gradle
+└── gradle.properties
