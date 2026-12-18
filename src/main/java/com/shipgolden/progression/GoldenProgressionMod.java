@@ -2,6 +2,7 @@ package com.shipgolden.progression;
 
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
+import net.minecraft.component.DataComponentTypes;
 import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.item.ItemStack;
@@ -38,7 +39,7 @@ public final class GoldenProgressionMod implements ModInitializer {
 
     private static ItemStack rainbowStack() {
         ItemStack stack = new ItemStack(Items.MACE);
-        stack.set(net.minecraft.component.DataComponentTypes.CUSTOM_NAME, Text.literal("§dR§6a§ei§an§bb§9o§5w §6Mace"));
+        stack.set(DataComponentTypes.CUSTOM_NAME, Text.literal("§dR§6a§ei§an§bb§9o§5w §6Mace"));
         return stack;
     }
 
@@ -60,6 +61,7 @@ public final class GoldenProgressionMod implements ModInitializer {
             TierSpec spec = TIERS.get(next);
             ItemStack reward = spec.stack().copy();
             reward.setCount(1);
+
             int slot = player.getInventory().getSelectedSlot();
             player.getInventory().setStack(slot, reward);
             player.getInventory().markDirty();
